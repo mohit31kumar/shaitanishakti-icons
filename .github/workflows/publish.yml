@@ -1,0 +1,122 @@
+name: npm release
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish.yml
+      - package.json
+      - package-lock.json
+      - avatars/**
+      - scripts/build.mjs
+      - test/**
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Expected package.json version (e.g. 0.2.0)
+        required: true
+        type: string
+      publish:
+        description: Publish publicly (unchecked = validate and pack only)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check release identity
+        id: version
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          if (pkg.name !== '@shaitanishakti/icons') throw Error('Unexpected package name');
+          if (!/^\d+\.\d+\.\d+$/.test(pkg.version)) throw Error('Only stable x.y.z releases are supported');
+          if (process.env.EVENT_NAME === 'workflow_dispatch' && process.env.EXPECTED_VERSION !== pkg.version) throw Error('Requested version does not match package.json');
+          appendFileSync(process.env.GITHUB_OUTPUT, 'version=' + pkg.version + '\n');
+          NODE
+      - run: npm ci --ignore-scripts
+      - run: npm run validate
+      - run: npm test
+      - name: Pack tested files
+        run: |
+          mkdir -p release-artifact
+          npm pack --ignore-scripts --pack-destination release-artifact
+          cd release-artifact
+          sha256sum ./*.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: release-artifact/
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: release-artifact
+      - name: Verify artifact and registry version
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          cd release-artifact
+          sha256sum -c SHA256SUMS
+          tar -xOf "shaitanishakti-icons-${VERSION}.tgz" package/package.json > /tmp/published-package.json
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('/tmp/published-package.json', 'utf8'));
+          if (pkg.name !== '@shaitanishakti/icons' || pkg.version !== process.env.VERSION) throw Error('Artifact identity mismatch');
+          const res = await fetch('https://registry.npmjs.org/@shaitanishakti%2ficons');
+          if (!res.ok) throw Error('Registry lookup failed: ' + res.status);
+          const existing = await res.json();
+          if (existing.versions?.[pkg.version]) throw Error('Version already published. Bump package.json and package-lock.json first.');
+          const [major, minor, patch] = pkg.version.split('.').map(Number);
+          const latest = existing['dist-tags']?.latest;
+          if (latest && /^\d+\.\d+\.\d+$/.test(latest)) {
+            const current = latest.split('.').map(Number);
+            if (major < current[0] || (major === current[0] && (minor < current[1] || (minor === current[1] && patch <= current[2])))) throw Error('Release version must be greater than latest');
+          }
+          NODE
+      - name: Publish using npm trusted publishing
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: npm publish "release-artifact/shaitanishakti-icons-${VERSION}.tgz" --access public --provenance --ignore-scripts
+      - name: Verify public release
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: npm view "@shaitanishakti/icons@${VERSION}" version --json
