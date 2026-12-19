@@ -30,6 +30,10 @@ import { Mohit } from '@shaitanishakti/icons';
 - Catalog: `@shaitanishakti/icons/metadata.json`.
 - Credits: `@shaitanishakti/icons/attributions.md`.
 
+## Avatar gallery
+
+Browse and customize avatars in the gallery website. See [WEBSITE.md](WEBSITE.md) for the local preview and GitHub Pages deployment steps.
+
 ## Add your avatar
 
 We welcome contributions of your own likeness. Submit an original or authorized
