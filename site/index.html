@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shaitanishakti Icons: open-source personal developer avatars. Browse, customize and use SVG or React components.">
+  <meta name="theme-color" content="#f7f7f0">
+  <title>Shaitanishakti Icons — Personal avatars for developers</title>
+  <link rel="icon" type="image/svg+xml" href="avatars/mohit.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell nav">
+      <a class="brand" href="#" aria-label="Shaitanishakti Icons home"><span class="brand-mark"><img src="avatars/mohit.svg" alt=""></span><span>shaitanishakti<span class="brand-sub"> / icons</span></span></a>
+      <nav aria-label="Main navigation"><a href="#gallery">Gallery</a><a href="#docs">Docs</a><a href="#contribute">Contribute</a></nav>
+      <div class="nav-actions"><button id="theme" class="icon-button" aria-label="Switch to dark theme" title="Switch theme">☾</button><a class="github" href="https://github.com/mohit31kumar/shaitanishakti-icons">GitHub ↗</a></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> An open-source avatar library</p>
+        <h1>Your face.<br><em>Your icon.</em></h1>
+        <p class="hero-description">A growing collection of personal developer avatars. Turn your likeness into a reusable SVG, bring it to your portfolio, and contribute it to the community.</p>
+        <div class="hero-actions"><a class="button primary" href="#gallery">Explore avatars <span>↓</span></a><a class="button secondary" href="#contribute">Add yours ↗</a></div>
+        <button class="install" id="install" aria-label="Copy npm install command"><span class="prompt">$</span><code>npm install @shaitanishakti/icons</code><span class="copy-mark" aria-hidden="true">▢</span></button>
+      </div>
+      <div class="hero-art" aria-label="Original Mohit Kumar avatar artwork">
+        <div class="art-header"><span>THE FIRST AVATAR</span><span>SVG / REACT</span></div>
+        <div class="portrait-grid"><img src="avatars/mohit.svg" alt="Monochrome avatar of Mohit Kumar wearing a hat, smiling"></div>
+        <div class="art-footer"><div><strong>Mohit Kumar</strong><a href="https://github.com/mohit31kumar">@mohit31kumar ↗</a></div><span class="license-pill">CC BY 4.0</span></div>
+      </div>
+    </section>
+    <section id="gallery" class="gallery section">
+      <div class="section-head"><div><p class="eyebrow">The collection</p><h2>Find your icon</h2><p>Browse avatars, customize their appearance, and make them your own.</p></div><div id="catalog-count" class="count" aria-live="polite">Loading avatars…</div></div>
+      <div class="gallery-layout">
+        <div class="catalog">
+          <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search by name, username or tag" aria-label="Search avatars"><button class="clear" id="clear" hidden>Clear</button></div>
+          <div id="tags" class="tags" aria-label="Filter by tag"></div>
+          <div class="avatar-list" id="avatar-list" aria-live="polite"><p class="empty">Loading collection…</p></div>
+          <div class="contribute-card"><div><h3>Be part of the collection.</h3><p>Submit your own portrait and join the library.</p></div><a href="#contribute" aria-label="Learn how to contribute">↗</a></div>
+        </div>
+        <aside class="detail" aria-label="Customize selected avatar">
+          <div class="detail-title"><div><p class="eyebrow">PLAYGROUND</p><h3 id="detail-name">Mohit Kumar</h3></div><a id="profile-link" class="small-link" href="https://github.com/mohit31kumar">GitHub ↗</a></div>
+          <div class="preview" id="preview"><img src="avatars/mohit.svg" alt="Mohit Kumar" width="128" height="128"></div>
+          <div class="controls">
+            <div class="size-control"><label for="size">Size <span id="size-value">128 px</span></label><input type="range" id="size" min="24" max="220" step="4" value="128"></div>
+            <div><label for="color">Color</label><div class="color-control"><input type="color" id="color" value="#1e3932"><span id="color-value">#1e3932</span><button id="reset" class="small-link" type="button">Reset</button></div></div>
+          </div>
+          <div class="code-header"><span>React</span><button id="copy-react" class="small-link">Copy JSX ▢</button></div>
+          <pre id="react-code"><code>import { Mohit } from '@shaitanishakti/icons';</code></pre>
+          <div class="export-actions"><button class="button primary" id="download">Download SVG ↓</button><button class="button secondary" id="copy-svg">Copy SVG</button></div>
+          <p id="credit" class="credit"></p>
+        </aside>
+      </div>
+      <p class="catalog-note">The gallery follows the main branch. Newly accepted avatars may not appear in npm until the next package release.</p>
+    </section>
+    <section class="section docs" id="docs">
+      <div class="section-head"><div><p class="eyebrow">For developers</p><h2>Get started in seconds.</h2></div><a class="small-link" href="https://github.com/mohit31kumar/shaitanishakti-icons#readme">Read the README ↗</a></div>
+      <div class="docs-grid">
+        <article><h3>Install the library</h3><p>Works with React 18+ and TypeScript.</p><pre><code>npm install @shaitanishakti/icons</code></pre></article>
+        <article><h3>Use a component</h3><p>Choose a size and your preferred color.</p><pre><code>import { Mohit } from '@shaitanishakti/icons';
+
+&lt;Mohit size={64} color="#244caa" /&gt;</code></pre></article>
+        <article><h3>Use the vector directly</h3><p>Download any avatar above, or access its SVG in the package.</p><pre><code>@shaitanishakti/icons/mohit.svg</code></pre></article>
+      </div>
+    </section>
+    <section id="contribute" class="section bottom-cta">
+      <div><p class="eyebrow">OPEN FOR CONTRIBUTIONS</p><h2>Put a face to your code.</h2><p>Fork the repository, add your original or authorized SVG and metadata, then open a pull request. We welcome developers and designers of all experience levels.</p><div class="hero-actions"><a class="button primary" href="https://github.com/mohit31kumar/shaitanishakti-icons/blob/main/CONTRIBUTING.md">Contribution guide ↗</a><a class="button secondary" href="https://github.com/mohit31kumar/shaitanishakti-icons/issues/new?template=avatar.yml">Propose an avatar ↗</a></div></div>
+      <div class="submission"><p>Each avatar needs two files:</p><code>avatars/your-name.svg</code><code>avatars/your-name.json</code><p>Original artwork · Consent · CC BY 4.0</p></div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#">shaitanishakti / icons</a><div>Code <a href="https://github.com/mohit31kumar/shaitanishakti-icons/blob/main/LICENSE">MIT</a> · Artwork <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.npmjs.com/package/@shaitanishakti/icons">npm</a></div></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
