@@ -1,5 +1,8 @@
 # Shaitanishakti Icons
 
+[![npm version](https://img.shields.io/npm/v/%40shaitanishakti%2Ficons)](https://www.npmjs.com/package/@shaitanishakti/icons)
+[![Package checks](https://github.com/mohit31kumar/shaitanishakti-icons/actions/workflows/check.yml/badge.svg)](https://github.com/mohit31kumar/shaitanishakti-icons/actions/workflows/check.yml)
+
 A community-driven collection of personal avatar icons, beginning with Mohit Kumar.
 Contributors can turn their own likeness into reusable, monochrome SVG artwork for
 React apps, portfolios and developer profiles.
@@ -8,7 +11,7 @@ React apps, portfolios and developer profiles.
 
 ## Usage
 
-The first public npm release is planned. Once it is published:
+Install from the [npm registry](https://www.npmjs.com/package/@shaitanishakti/icons):
 
 ```sh
 npm install @shaitanishakti/icons
