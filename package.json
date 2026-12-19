@@ -1,0 +1,52 @@
+{
+  "name": "@shaitanishakti/icons",
+  "version": "0.1.0",
+  "description": "Community-contributed personal avatar icons for React and SVG.",
+  "author": "Mohit Kumar",
+  "license": "(MIT AND CC-BY-4.0)",
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.cts",
+        "default": "./dist/cjs/index.cjs"
+      }
+    },
+    "./*.svg": "./avatars/*.svg",
+    "./metadata.json": "./dist/metadata.json",
+    "./attributions.md": "./dist/ATTRIBUTIONS.md",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": ["dist/", "avatars/", "LICENSE", "ARTWORK_LICENSE.md", "README.md"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohit31kumar/shaitanishakti-icons.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mohit31kumar/shaitanishakti-icons/issues"
+  },
+  "homepage": "https://github.com/mohit31kumar/shaitanishakti-icons#readme",
+  "keywords": ["avatars", "icons", "svg", "react", "community", "shaitanishakti"],
+  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/build.mjs --validate",
+    "test": "npm run build && node --test test/*.test.mjs && tsc --strict --noEmit --jsx react-jsx --module nodenext test/usage.tsx test/usage.cts",
+    "prepack": "npm test"
+  },
+  "peerDependencies": {"react": ">=18"},
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}

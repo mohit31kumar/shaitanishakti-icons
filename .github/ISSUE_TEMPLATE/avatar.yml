@@ -1,0 +1,25 @@
+name: Avatar proposal
+description: Propose adding your own personal avatar
+title: "Avatar: "
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: Proposed icon slug
+      description: Use lowercase kebab-case.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Design concept
+      description: Describe the intended design and include artwork previews if comfortable. Do not upload an original private photograph.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Publication and rights
+      options:
+        - label: I have consent from the depicted person and the rights needed to license the artwork under CC BY 4.0.
+          required: true
