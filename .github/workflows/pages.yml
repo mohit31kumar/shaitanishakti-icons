@@ -1,0 +1,53 @@
+name: Avatar gallery
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - avatars/**
+      - scripts/build-site.mjs
+      - scripts/build.mjs
+      - .github/workflows/pages.yml
+  pull_request:
+    paths:
+      - site/**
+      - avatars/**
+      - scripts/build-site.mjs
+      - scripts/build.mjs
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gallery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check site/app.js
+      - run: node scripts/build-site.mjs
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site-dist
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.repository.has_pages == true))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
