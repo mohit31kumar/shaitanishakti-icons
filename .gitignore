@@ -4,3 +4,5 @@ dist/
 .env*
 .npmrc
 .DS_Store
+site-dist/
+release-artifact/
