@@ -32,7 +32,7 @@ import { Mohit } from '@shaitanishakti/icons';
 
 ## Avatar gallery
 
-Browse and customize avatars in the gallery website. See [WEBSITE.md](WEBSITE.md) for the local preview and GitHub Pages deployment steps.
+[Browse and customize avatars in the gallery website](https://mohit31kumar.github.io/shaitanishakti-icons/). See [WEBSITE.md](WEBSITE.md) for the local preview and GitHub Pages deployment steps.
 
 ## Add your avatar
 
