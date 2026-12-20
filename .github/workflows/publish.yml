@@ -115,7 +115,7 @@ jobs:
       - name: Publish using npm trusted publishing
         env:
           VERSION: ${{ needs.verify.outputs.version }}
-        run: npm publish "release-artifact/shaitanishakti-icons-${VERSION}.tgz" --access public --provenance --ignore-scripts
+        run: npm publish "./release-artifact/shaitanishakti-icons-${VERSION}.tgz" --access public --provenance --ignore-scripts
       - name: Verify public release
         env:
           VERSION: ${{ needs.verify.outputs.version }}
