@@ -119,4 +119,17 @@ jobs:
       - name: Verify public release
         env:
           VERSION: ${{ needs.verify.outputs.version }}
-        run: npm view "@shaitanishakti/icons@${VERSION}" version --json
+        run: |
+          for attempt in $(seq 1 12); do
+            if npm view "@shaitanishakti/icons@${VERSION}" version \
+              --prefer-online 2>/dev/null | grep -Fxq "$VERSION"; then
+              echo "@shaitanishakti/icons@${VERSION} is publicly available."
+              exit 0
+            fi
+
+            echo "Waiting for npm registry propagation ($attempt/12)..."
+            sleep 10
+          done
+
+          echo "Package was published but is not visible after two minutes."
+          exit 1
