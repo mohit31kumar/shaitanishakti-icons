@@ -40,8 +40,9 @@ We welcome contributions of your own likeness. Submit an original or authorized
 monochrome SVG and a matching JSON metadata file in `avatars/`. The build generates
 React exports, type declarations and the catalog automatically.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for eligibility, file format and the pull
-request process.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for eligibility and the pull request
+process. Before submitting files, follow the exact
+[SVG and JSON validation requirements](VALIDATION.md) enforced by CI.
 
 ## Development
 
