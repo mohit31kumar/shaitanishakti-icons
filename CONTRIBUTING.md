@@ -23,11 +23,19 @@ and add `avatars/your-slug.svg` plus `avatars/your-slug.json`. The slug maps to 
 PascalCase React component (e.g. `alex-dev` becomes `AlexDev`). Avoid existing
 slugs and duplicate component names.
 
-The SVG must use the following simple, safe subset: a square viewBox starting at
-0 0 (integer size 1 through 4096), currentColor fill, and self-closing path elements
-with `d` and optional `fill-rule` (placed before `d`). Keep it below 256 KiB.
-Flatten strokes and transforms to paths, remove unnecessary metadata and avoid
-embedded images, external references, scripts, styles and hard-coded colors.
+## Validation requirements
+
+CI uses a deliberately strict SVG and metadata parser. Read
+[VALIDATION.md](VALIDATION.md) before preparing the files; it documents the exact
+accepted markup, attribute order, path-data characters, filenames, JSON fields,
+length limits and common validation errors.
+
+In summary, the SVG must have a square `0 0 N N` viewBox with integer
+`N` from 1 through 4096, `fill="currentColor"` and only self-closing
+`<path/>` elements. The optional `fill-rule` must appear before `d`.
+The file may be at most 256 KiB. Flatten shapes, strokes and transforms to paths,
+remove editor metadata, and do not include groups, styles, hard-coded colors,
+scripts, links, embedded images or external resources.
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -49,6 +57,10 @@ The circle is only a format example. Submit your own avatar artwork.
   "consent": true
 }
 ```
+
+The JSON object must contain exactly the eight fields shown above. Field types,
+plain-text limits, lowercase unique-tag rules, GitHub username syntax and prohibited
+characters are specified in [VALIDATION.md](VALIDATION.md). Do not add extra fields.
 
 By submitting the artwork, confirm that it may be included under CC BY 4.0 and
 that the depicted person consents to publication. Code contributions are submitted
