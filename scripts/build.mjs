@@ -1,14 +1,15 @@
-import { readdirSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
+import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { collectCategories } from './lib/collect.mjs';
+import { createCategories } from './lib/categories.mjs';
+
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
-const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const usernamePattern = /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i;
 const pathPattern = /^[Mm][MmZzLlHhVvCcSsQqTtAaEe0-9+.,\-\s]*$/;
 const fail = (file, message) => { throw new Error(file + ': ' + message); };
-const componentName = slug => slug.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join('');
 
 export function parseSvg(svg, file) {
   if (Buffer.byteLength(svg) > 256 * 1024) fail(file, 'SVG exceeds 256 KiB');
@@ -44,31 +45,18 @@ export function parseMetadata(metadata, file) {
   return metadata;
 }
 
+export function collectArtwork(root = ROOT) {
+  return collectCategories(root, createCategories(parseSvg, parseMetadata));
+}
+
+// Existing build and gallery still generate avatars only. Fail closed until
+// Phase 03 adds brand outputs rather than silently omitting validated artwork.
 export function collect(root = ROOT) {
-  const dir = join(root, 'avatars');
-  const entries = readdirSync(dir, { withFileTypes: true });
-  const files = new Set(entries.map(e => e.name));
-  const avatars = [];
-  const names = new Set(['AvatarProps', 'AvatarComponent', 'MohitProps']);
-  for (const entry of entries) {
-    const file = entry.name;
-    if (!entry.isFile() || !/\.(svg|json)$/.test(file)) fail(file, 'Only regular SVG and JSON files belong in avatars/');
-    const slug = file.replace(/\.(svg|json)$/, '');
-    if (!slugPattern.test(slug) || slug.length > 80) fail(file, 'Use lowercase kebab-case names (up to 80 characters)');
-    if (!files.has(slug + '.json') || !files.has(slug + '.svg')) fail(file, 'Missing matching SVG or JSON file');
-    if (!file.endsWith('.svg')) continue;
-    if (slug === 'index') fail(file, 'index is reserved for generated entry points');
-    const component = componentName(slug);
-    if (names.has(component)) fail(file, 'Duplicate component name: ' + component);
-    names.add(component);
-    avatars.push({
-      slug, component,
-      ...parseSvg(readFileSync(join(dir, file), 'utf8'), file),
-      metadata: parseMetadata(JSON.parse(readFileSync(join(dir, slug + '.json'), 'utf8')), slug + '.json')
-    });
+  const items = collectArtwork(root);
+  if (items.some(item => item.category !== 'avatar')) {
+    throw new Error('Brand generation is not enabled yet. Use npm run validate; do not package or deploy brand artwork before Phase 03.');
   }
-  if (!avatars.length) throw new Error('At least one avatar is required');
-  return avatars.sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
+  return items.map(({ category, directory, ...avatar }) => avatar);
 }
 
 function renderSource(avatar, esm) {
@@ -120,6 +108,11 @@ export function build(root = ROOT) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const avatars = process.argv.includes('--validate') ? collect() : build();
-  console.log('Validated ' + avatars.length + ' avatar(s).');
+  if (process.argv.includes('--validate')) {
+    const items = collectArtwork();
+    console.log('Validated ' + items.filter(item => item.category === 'avatar').length + ' avatar(s) and ' + items.filter(item => item.category === 'brand').length + ' brand(s).');
+  } else {
+    const avatars = build();
+    console.log('Validated ' + avatars.length + ' avatar(s).');
+  }
 }

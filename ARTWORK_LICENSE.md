@@ -14,3 +14,7 @@ Give appropriate credit, link to the license and indicate changes when required.
 The artwork license does not itself grant rights of publicity, privacy or
 endorsement. Do not imply that an avatar subject endorses your product.
 Code and software documentation are covered by the separate MIT license.
+
+Brand artwork is not covered by this avatar license. See the proposed
+[brand artwork policy](docs/BRAND_ARTWORK_POLICY.md); public brand
+distribution is not enabled in Phase 02.

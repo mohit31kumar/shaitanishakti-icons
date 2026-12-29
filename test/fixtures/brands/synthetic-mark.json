@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "Synthetic mark",
+  "slug": "synthetic-mark",
+  "category": "brand",
+  "contributor": { "github": "test-fixture", "name": "Test fixture" },
+  "dimensions": { "width": 161 },
+  "colorSlots": {
+    "primary": { "label": "Primary", "default": "#336699" },
+    "accent": { "label": "Accent", "default": "#ff7722" },
+    "first": { "label": "First", "default": "#334455" },
+    "second": { "label": "Second", "default": "#228844" }
+  },
+  "colorGroups": { "text": ["first", "second"] },
+  "keywords": ["fictional", "fixture"],
+  "attribution": { "credit": "Synthetic test artwork", "source": "Original geometric fixture, not a real brand.", "aiAssisted": true },
+  "artworkLicense": { "kind": "permission", "identifier": "TEST-FIXTURE", "terms": "Synthetic test fixture only; not a distributable brand entry." },
+  "ownership": {
+    "brandOwner": "Synthetic test artwork",
+    "authority": "Test fixture created solely to exercise validation.",
+    "distributionApproved": true,
+    "recoloringApproved": true,
+    "commercialUse": "restricted",
+    "usageRestrictions": "Test fixture only.",
+    "trademarkPolicy": "No real brand or trademark is represented."
+  }
+}

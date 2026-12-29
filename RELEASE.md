@@ -1,6 +1,6 @@
 # Release checklist
 
-Only maintainers publish `@shaitanishakti/icons`. Version `0.1.0` is published to the public npm registry.
+Only maintainers publish `@shaitanishakti/icons`. Version `0.3.0` was verified in the successful release workflow.
 
 ## One-time configuration
 
@@ -11,7 +11,7 @@ Only maintainers publish `@shaitanishakti/icons`. Version `0.1.0` is published t
 
 ## Validate and release
 
-1. Review the changes and artwork permissions. Update `package.json` and `package-lock.json` together using e.g. `npm version patch --no-git-tag-version`; commit the version change to main. Use a new version greater than the current latest version.
+1. Review the changes and artwork permissions. Brand artwork must not be included until the brand generator, licensing review and explicit owner approval are complete. Update `package.json` and `package-lock.json` together using e.g. `npm version patch --no-git-tag-version`; commit the version change to main. Use a new version greater than the current latest version.
 2. Confirm that Package checks passes.
 3. Open [Actions → npm release](https://github.com/mohit31kumar/shaitanishakti-icons/actions/workflows/publish.yml), click Run workflow, select main, and enter the expected package version. Leave publish unchecked to validate and create the tarball only.
 4. Review the artifact and repeat the dispatch with publish checked when ready. The workflow verifies the package identity, checksums, and registry version before publishing.

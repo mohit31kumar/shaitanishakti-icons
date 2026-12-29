@@ -55,6 +55,13 @@ npm test
 npm pack --dry-run
 ```
 
+## Development roadmap
+
+Category-specific brand SVG and metadata validation is being developed;
+existing avatar components and package exports are unchanged. Brand React
+components, gallery display and distribution are not enabled yet. See
+[brand validation](docs/BRAND_VALIDATION.md).
+
 ## Licenses
 
 Code: [MIT](LICENSE). Avatar artwork: [CC BY 4.0](ARTWORK_LICENSE.md).

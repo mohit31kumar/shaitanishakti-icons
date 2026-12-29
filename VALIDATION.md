@@ -1,4 +1,6 @@
-# Avatar validation requirements
+# Artwork validation requirements
+
+## Existing avatar contract
 
 Every avatar contribution must add one SVG file and one JSON metadata file with
 the same slug in `avatars/`. CI enforces the rules below through
@@ -138,3 +140,10 @@ likeness, visual quality, consent, licensing, attribution and suitability.
 | `Expected exactly these fields...` | A JSON field is missing, misspelled or extra. |
 | `Use 1–20 unique lowercase tags` | Tags are empty, duplicated, uppercase, too long or not plain text. |
 | `Duplicate component name` | Different slugs map to the same generated PascalCase export. |
+
+## Brand validation (Phase 02)
+
+The category-specific [brand validation guide](docs/BRAND_VALIDATION.md) and
+[JSON Schema](schemas/brand.schema.json) define the new multicolor subset.
+These rules do not relax the avatar validator. Brand generation, public
+contributions and publishing are not enabled yet; use synthetic test fixtures.

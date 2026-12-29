@@ -1,0 +1,233 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shaitanishakti brand metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "name",
+    "slug",
+    "category",
+    "contributor",
+    "dimensions",
+    "colorSlots",
+    "colorGroups",
+    "keywords",
+    "attribution",
+    "artworkLicense",
+    "ownership"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/brand.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "name": {
+      "$ref": "#/definitions/shortText"
+    },
+    "slug": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "category": {
+      "const": "brand"
+    },
+    "contributor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "github",
+        "name"
+      ],
+      "properties": {
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+        },
+        "name": {
+          "$ref": "#/definitions/shortText"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "width": {
+          "$ref": "#/definitions/dimension"
+        },
+        "height": {
+          "$ref": "#/definitions/dimension"
+        }
+      }
+    },
+    "colorSlots": {
+      "type": "object",
+      "maxProperties": 16,
+      "propertyNames": {
+        "$ref": "#/definitions/slotName"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "default"
+        ],
+        "properties": {
+          "label": {
+            "$ref": "#/definitions/shortText"
+          },
+          "default": {
+            "$ref": "#/definitions/hexColor"
+          }
+        }
+      }
+    },
+    "colorGroups": {
+      "type": "object",
+      "maxProperties": 8,
+      "propertyNames": {
+        "$ref": "#/definitions/slotName"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 16,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/definitions/slotName"
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "credit",
+        "source",
+        "aiAssisted"
+      ],
+      "properties": {
+        "credit": {
+          "$ref": "#/definitions/shortText"
+        },
+        "source": {
+          "$ref": "#/definitions/longText"
+        },
+        "aiAssisted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "artworkLicense": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "identifier",
+        "terms"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "license",
+            "permission"
+          ]
+        },
+        "identifier": {
+          "$ref": "#/definitions/shortText"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^https://"
+        },
+        "terms": {
+          "$ref": "#/definitions/longText"
+        }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brandOwner",
+        "authority",
+        "distributionApproved",
+        "recoloringApproved",
+        "commercialUse",
+        "usageRestrictions",
+        "trademarkPolicy"
+      ],
+      "properties": {
+        "brandOwner": {
+          "$ref": "#/definitions/shortText"
+        },
+        "authority": {
+          "$ref": "#/definitions/longText"
+        },
+        "distributionApproved": {
+          "const": true
+        },
+        "recoloringApproved": {
+          "const": true
+        },
+        "commercialUse": {
+          "enum": [
+            "allowed",
+            "restricted",
+            "prohibited"
+          ]
+        },
+        "usageRestrictions": {
+          "$ref": "#/definitions/longText"
+        },
+        "trademarkPolicy": {
+          "$ref": "#/definitions/longText"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "longText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "dimension": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 8192
+    },
+    "slotName": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]{0,39}$"
+    },
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    }
+  }
+}

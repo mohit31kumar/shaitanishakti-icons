@@ -79,3 +79,10 @@ and GitHub username used for credit.
 CI checks file structure, safe SVG markup, metadata, duplicate export names,
 React exports and TypeScript compatibility. Human review is still necessary
 for likeness, consent, rights and visual quality.
+
+## Future brand contributions
+
+Phase 02 adds brand validation only; do not submit real brand artwork yet.
+See [brand validation](docs/BRAND_VALIDATION.md) and the proposed
+[brand artwork policy](docs/BRAND_ARTWORK_POLICY.md). Avatar contribution
+requirements are unchanged.
