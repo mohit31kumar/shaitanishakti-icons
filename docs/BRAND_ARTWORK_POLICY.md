@@ -1,4 +1,4 @@
-# Brand artwork policy — proposal pending public brand support
+# Brand artwork contribution policy
 
 The existing MIT code license and CC BY 4.0 avatar artwork license remain
 unchanged. Do not assume either license applies to a commercial brand mark.
@@ -17,7 +17,10 @@ the declarations but cannot verify ownership, authorization, or legal
 suitability. Do not imply affiliation or endorsement or submit artwork with
 incompatible rights. Maintainers must reject or defer unclear submissions.
 
-Phase 02 introduces validation only. The synthetic test fixture represents
-no actual brand, and no real brand submissions are being accepted yet.
-The npm license manifest must be reviewed for mixed artwork terms before
-a brand-enabled release.
+The synthetic test fixture represents no actual brand and must never ship.
+The npm license manifest points to ARTWORK_LICENSE.md; the generated combined
+credits provide declared per-artwork terms. Brand proposals may be reviewed,
+but the maintainer must separately authorize each artwork before it enters
+the public repository, gallery, or npm package. The maintainer must verify
+that redistribution and recoloring permissions are compatible with all
+intended distribution channels. No declaration automatically grants rights.

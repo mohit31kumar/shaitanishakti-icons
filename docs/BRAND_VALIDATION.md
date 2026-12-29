@@ -1,15 +1,12 @@
-# Brand validation (Phase 02)
+# Brand validation
 
-Brand validation infrastructure is available for development. Actual brand
-contributions, React generation, public gallery display and npm distribution
-are **not enabled yet**. Do not add real artwork to the public repository
-before explicit owner permission and maintainer approval. The only example
-is an original fictional geometric fixture in `test/fixtures/brands/`, which
-is not packaged.
+The brand validator and generator support approved vector artwork. Do not add real artwork
+to the public repository before explicit owner permission and maintainer approval.
+The fictional fixture in `test/fixtures/brands/` is for tests only and is not a public icon.
 
 ## Source pairs
 
-When brand contributions are enabled, use `brands/<slug>.svg` and
+Use `brands/<slug>.svg` and
 `brands/<slug>.json`. The same lowercase kebab-case slug and pairing rules as
 avatars apply. Slugs and generated PascalCase exports must be globally unique
 across categories, including generated brand `<Component>Props` types.
@@ -17,9 +14,9 @@ across categories, including generated brand `<Component>Props` types.
 must be real directories; source files must be regular files, not symlinks.
 
 Run `npm ci --ignore-scripts` followed by `npm run validate`. The collector
-validates both categories, but the package and site builds intentionally fail
-when a real brand pair exists until Phase 03 adds component/SVG generation.
-The separate avatar SVG and JSON parsers retain their original requirements.
+validates both categories; package and site builds generate approved brands from
+the validated tree. The separate avatar SVG and JSON parsers retain their
+original requirements.
 
 ## Accepted SVG subset
 
@@ -87,7 +84,7 @@ A fixed fill or stroke is not recolored automatically. All slots must be bound
 and reach at least one path. This is a structural check, not a guarantee of
 visible pixels. Source defaults remain visible in a normal SVG viewer.
 Source CSS is not allowed. Namespaced CSS variables and React color props
-will be generated from validated slot bindings in Phase 03.
+are generated from validated slot bindings.
 
 ### Rejected content
 
@@ -135,7 +132,9 @@ Defaults match source paint, and resolved dimensions are checked after SVG
 parsing. `distributionApproved` and `recoloringApproved` must both be true;
 this records a contributor declaration, not verification of rights.
 
-In Phase 03 generation the override order will be: defaults, generic
+The override order is: defaults, generic
 `colors` object, named individual props, then grouped overrides.
 Raw markup is never used as generated JavaScript; the normalized tree contains
 only validated node types, literal attributes and explicit slot bindings.
+
+See the [multicolor creation guide](MULTICOLOR_SVG.md) for React and CSS examples.

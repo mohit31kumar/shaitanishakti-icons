@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 import { collectCategories } from './lib/collect.mjs';
 import { createCategories } from './lib/categories.mjs';
+import { writeBrand, writeBrandRuntime, brandDeclaration } from './lib/generators/brand.mjs';
+import { catalog as unifiedCatalog, artworkAttributions } from './lib/generators/catalog.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
@@ -49,14 +51,9 @@ export function collectArtwork(root = ROOT) {
   return collectCategories(root, createCategories(parseSvg, parseMetadata));
 }
 
-// Existing build and gallery still generate avatars only. Fail closed until
-// Phase 03 adds brand outputs rather than silently omitting validated artwork.
+// Compatibility API: the original avatar-only collector contract is unchanged.
 export function collect(root = ROOT) {
-  const items = collectArtwork(root);
-  if (items.some(item => item.category !== 'avatar')) {
-    throw new Error('Brand generation is not enabled yet. Use npm run validate; do not package or deploy brand artwork before Phase 03.');
-  }
-  return items.map(({ category, directory, ...avatar }) => avatar);
+  return collectArtwork(root).filter(item => item.category === 'avatar').map(({ category, directory, ...avatar }) => avatar);
 }
 
 function renderSource(avatar, esm) {
@@ -67,7 +64,7 @@ function renderSource(avatar, esm) {
   return `// Generated from avatars/${avatar.slug}.svg. Do not edit.
 ${reactImport}
 const paths = ${data};
-${declaration}${component} = forwardRef(function ${component}({ size = 64, color = 'currentColor', children: _children, ...props }, ref) {
+${declaration}${component} = /* @__PURE__ */ forwardRef(function ${component}({ size = 64, color = 'currentColor', children: _children, ...props }, ref) {
   const named = props['aria-label'] || props['aria-labelledby'];
   return createElement('svg', {
     xmlns: 'http://www.w3.org/2000/svg', width: size, height: size, color,
@@ -79,11 +76,14 @@ ${declaration}${component} = forwardRef(function ${component}({ size = 64, color
 }
 
 export function build(root = ROOT) {
-  const avatars = collect(root);
+  const items = collectArtwork(root);
+  const avatars = items.filter(item => item.category === 'avatar');
+  const brands = items.filter(item => item.category === 'brand');
   const out = join(root, 'dist');
   rmSync(out, { recursive: true, force: true });
   for (const dir of ['esm', 'cjs', 'types']) mkdirSync(join(out, dir), { recursive: true });
   const esm = [], cjs = [], types = [];
+  for (const dir of ['types/avatars', 'types/brands']) mkdirSync(join(out, dir), { recursive: true });
   for (const avatar of avatars) {
     const { slug, component } = avatar;
     writeFileSync(join(out, 'esm', slug + '.js'), renderSource(avatar, true));
@@ -91,6 +91,18 @@ export function build(root = ROOT) {
     esm.push(`export { ${component} } from './${slug}.js';`);
     cjs.push(`exports.${component} = require('./${slug}.cjs').${component};`);
     types.push(`export declare const ${component}: AvatarComponent;`);
+    writeFileSync(join(out, 'types/avatars', slug + '.d.ts'), `export { ${component}, type AvatarProps } from '../index.js';\n`);
+    writeFileSync(join(out, 'types/avatars', slug + '.d.cts'), `export { ${component}, type AvatarProps } from '../index.cjs';\n`);
+  }
+  if (brands.length) writeBrandRuntime(out);
+  for (const brand of brands) {
+    const { slug, component } = brand;
+    writeBrand(out, brand);
+    esm.push(`export { ${component} } from './brands/${slug}.js';`);
+    cjs.push(`exports.${component} = require('./brands/${slug}.cjs').${component};`);
+    types.push(brandDeclaration(brand));
+    writeFileSync(join(out, 'types/brands', slug + '.d.ts'), `export { ${component}, type ${component}Props } from '../index.js';\n`);
+    writeFileSync(join(out, 'types/brands', slug + '.d.cts'), `export { ${component}, type ${component}Props } from '../index.cjs';\n`);
   }
   writeFileSync(join(out, 'esm/index.js'), esm.join('\n') + '\n');
   writeFileSync(join(out, 'cjs/index.cjs'), cjs.join('\n') + '\n');
@@ -98,13 +110,16 @@ export function build(root = ROOT) {
     "export type AvatarProps = Omit<ComponentPropsWithoutRef<'svg'>, 'children'> & { size?: number | string };\n" +
     "export type MohitProps = AvatarProps;\n" +
     "export type AvatarComponent = ForwardRefExoticComponent<AvatarProps & RefAttributes<SVGSVGElement>>;\n" +
+    "export type BrandProps = Omit<ComponentPropsWithoutRef<'svg'>, 'children' | 'dangerouslySetInnerHTML' | 'viewBox' | 'preserveAspectRatio'> & { size?: number | string };\n" +
     types.join('\n') + '\n';
   for (const ext of ['d.ts', 'd.cts']) writeFileSync(join(out, 'types/index.' + ext), declaration);
   const catalog = avatars.map(({ slug, component, metadata }) => ({ slug, component, ...metadata }));
   writeFileSync(join(out, 'metadata.json'), JSON.stringify(catalog, null, 2) + '\n');
   const credits = catalog.map(a => '- ' + a.name + ' (' + a.slug + ') — ' + a.credit + ' (https://github.com/' + a.github + '). License: ' + LICENSE_URL + '. ' + a.source);
   writeFileSync(join(out, 'ATTRIBUTIONS.md'), '# Avatar artwork credits\n\n' + credits.join('\n') + '\n');
-  return avatars;
+  writeFileSync(join(out, 'catalog.json'), JSON.stringify(unifiedCatalog(items), null, 2) + '\n');
+  writeFileSync(join(out, 'ARTWORK_ATTRIBUTIONS.md'), artworkAttributions(items));
+  return items;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -112,7 +127,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const items = collectArtwork();
     console.log('Validated ' + items.filter(item => item.category === 'avatar').length + ' avatar(s) and ' + items.filter(item => item.category === 'brand').length + ' brand(s).');
   } else {
-    const avatars = build();
-    console.log('Validated ' + avatars.length + ' avatar(s).');
+    const items = build();
+    console.log('Built ' + items.filter(item => item.category === 'avatar').length + ' avatar(s) and ' + items.filter(item => item.category === 'brand').length + ' brand(s).');
   }
 }

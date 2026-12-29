@@ -11,10 +11,14 @@ on:
       - schemas/**
       - scripts/**
       - test/**
+      - ARTWORK_LICENSE.md
+      - LICENSE
+      - README.md
+      - docs/**
   workflow_dispatch:
     inputs:
       version:
-        description: Expected package.json version (e.g. 0.3.0)
+        description: Expected package.json version (e.g. 0.4.0)
         required: true
         type: string
       publish:
@@ -63,6 +67,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run validate
       - run: npm test
+      - run: npm run verify:package
       - name: Pack tested files
         run: |
           mkdir -p release-artifact

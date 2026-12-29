@@ -141,9 +141,11 @@ likeness, visual quality, consent, licensing, attribution and suitability.
 | `Use 1–20 unique lowercase tags` | Tags are empty, duplicated, uppercase, too long or not plain text. |
 | `Duplicate component name` | Different slugs map to the same generated PascalCase export. |
 
-## Brand validation (Phase 02)
+## Brand validation
 
 The category-specific [brand validation guide](docs/BRAND_VALIDATION.md) and
 [JSON Schema](schemas/brand.schema.json) define the new multicolor subset.
-These rules do not relax the avatar validator. Brand generation, public
-contributions and publishing are not enabled yet; use synthetic test fixtures.
+These rules do not relax the avatar validator. Generation is automatic for
+approved brands. Do not submit real artwork without the explicit owner and
+maintainer permissions described in the brand artwork policy; use synthetic
+fixtures when changing the generic tooling.

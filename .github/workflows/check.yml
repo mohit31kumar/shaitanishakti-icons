@@ -20,4 +20,27 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run validate
       - run: npm test
-      - run: npm pack --dry-run --ignore-scripts
+      - run: npm run verify:package
+
+  react18:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm install --no-save --package-lock=false --ignore-scripts react@18.3.1 react-dom@18.3.1 @types/react@18
+      - run: npm test
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:gallery

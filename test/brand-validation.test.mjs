@@ -126,7 +126,7 @@ test('rejects malformed geometry and oversized or deeply nested artwork', () => 
   assert.throws(() => parse(simple('') + ' '.repeat(BRAND_LIMITS.bytes), noSlots), /512 KiB/);
   assert.throws(() => parse(wrap('<path d="M0 0' + 'l1 0'.repeat(BRAND_LIMITS.pathCommands) + '"/>'), noSlots), /command limit/);
 });
-test('collector discovers synthetic brand fixtures while package and gallery generation fail closed', () => {
+test('collector discovers and builds synthetic brand fixtures', () => {
   const root = mkdtempSync(join(tmpdir(), 'brand-test-'));
   try {
     cpSync('avatars', join(root, 'avatars'), { recursive: true });
@@ -136,7 +136,8 @@ test('collector discovers synthetic brand fixtures while package and gallery gen
     const brand = result.find(a => a.category === 'brand');
     assert.equal(brand.component, 'SyntheticMark');
     assert.deepEqual(brand.defaultDimensions, { width: 161, height: 48 });
-    assert.throws(() => build(root), /Brand generation is not enabled/);
+    assert.ok(build(root).some(item => item.component === 'SyntheticMark'));
+    assert.match(readFileSync(join(root, 'dist/esm/index.js'), 'utf8'), /SyntheticMark/);
     writeFileSync(join(root, 'brands/orphan.svg'), source);
     assert.throws(() => collectArtwork(root), /Missing matching/);
     rmSync(join(root, 'brands/orphan.svg'));

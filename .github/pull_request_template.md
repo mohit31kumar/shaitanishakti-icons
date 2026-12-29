@@ -10,3 +10,10 @@
 - [ ] I did not include private photographs, credentials or unrelated changes.
 
 <!-- For code-only changes, mark artwork-related items N/A in your description. -->
+
+### Brand artwork (if applicable)
+
+- [ ] Explicit brand owner distribution and recoloring authorization has been reviewed before public submission.
+- [ ] Individual license/permission, attribution, commercial and trademark terms are accurate.
+- [ ] Color slots/defaults, group overrides, and light/dark rectangular previews have been verified.
+- [ ] `npm run verify:package` passes and no private drafts or test fixtures are being shipped.
