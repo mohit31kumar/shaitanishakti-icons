@@ -7,12 +7,18 @@ on:
       - package.json
       - package-lock.json
       - avatars/**
-      - scripts/build.mjs
+      - brands/**
+      - schemas/**
+      - scripts/**
       - test/**
+      - ARTWORK_LICENSE.md
+      - LICENSE
+      - README.md
+      - docs/**
   workflow_dispatch:
     inputs:
       version:
-        description: Expected package.json version (e.g. 0.2.0)
+        description: Expected package.json version (e.g. 0.4.0)
         required: true
         type: string
       publish:
@@ -51,6 +57,8 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync, appendFileSync } from 'node:fs';
           const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+          if (lock.name !== pkg.name || lock.version !== pkg.version || lock.packages?.['']?.version !== pkg.version || lock.packages?.['']?.name !== pkg.name) throw Error('package-lock.json identity does not match package.json');
           if (pkg.name !== '@shaitanishakti/icons') throw Error('Unexpected package name');
           if (!/^\d+\.\d+\.\d+$/.test(pkg.version)) throw Error('Only stable x.y.z releases are supported');
           if (process.env.EVENT_NAME === 'workflow_dispatch' && process.env.EXPECTED_VERSION !== pkg.version) throw Error('Requested version does not match package.json');
@@ -59,6 +67,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run validate
       - run: npm test
+      - run: npm run verify:package
       - name: Pack tested files
         run: |
           mkdir -p release-artifact

@@ -1,9 +1,9 @@
 {
   "name": "@shaitanishakti/icons",
-  "version": "0.3.0",
-  "description": "Community-contributed personal avatar icons for React and SVG.",
+  "version": "0.4.0",
+  "description": "Community-contributed avatars and customizable brand SVGs for React and SVG.",
   "author": "Mohit Kumar",
-  "license": "(MIT AND CC-BY-4.0)",
+  "license": "SEE LICENSE IN ARTWORK_LICENSE.md",
   "type": "module",
   "main": "./dist/cjs/index.cjs",
   "module": "./dist/esm/index.js",
@@ -19,13 +19,43 @@
         "default": "./dist/cjs/index.cjs"
       }
     },
+    "./avatars/*.svg": "./avatars/*.svg",
+    "./brands/*.svg": "./dist/svg/brands/*.svg",
+    "./avatars/*": {
+      "import": {
+        "types": "./dist/types/avatars/*.d.ts",
+        "default": "./dist/esm/*.js"
+      },
+      "require": {
+        "types": "./dist/types/avatars/*.d.cts",
+        "default": "./dist/cjs/*.cjs"
+      }
+    },
+    "./brands/*": {
+      "import": {
+        "types": "./dist/types/brands/*.d.ts",
+        "default": "./dist/esm/brands/*.js"
+      },
+      "require": {
+        "types": "./dist/types/brands/*.d.cts",
+        "default": "./dist/cjs/brands/*.cjs"
+      }
+    },
     "./*.svg": "./avatars/*.svg",
     "./metadata.json": "./dist/metadata.json",
     "./attributions.md": "./dist/ATTRIBUTIONS.md",
+    "./catalog.json": "./dist/catalog.json",
+    "./artwork-attributions.md": "./dist/ARTWORK_ATTRIBUTIONS.md",
     "./package.json": "./package.json"
   },
   "sideEffects": false,
-  "files": ["dist/", "avatars/", "LICENSE", "ARTWORK_LICENSE.md", "README.md"],
+  "files": [
+    "dist/",
+    "avatars/",
+    "LICENSE",
+    "ARTWORK_LICENSE.md",
+    "README.md"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mohit31kumar/shaitanishakti-icons.git"
@@ -34,19 +64,42 @@
     "url": "https://github.com/mohit31kumar/shaitanishakti-icons/issues"
   },
   "homepage": "https://github.com/mohit31kumar/shaitanishakti-icons#readme",
-  "keywords": ["avatars", "icons", "svg", "react", "community", "shaitanishakti"],
-  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"},
+  "keywords": [
+    "avatars",
+    "icons",
+    "svg",
+    "react",
+    "community",
+    "shaitanishakti",
+    "brands",
+    "logos",
+    "multicolor"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/build.mjs --validate",
     "test": "npm run build && node --test test/*.test.mjs && tsc --strict --noEmit --jsx react-jsx --module nodenext test/usage.tsx test/usage.cts",
-    "prepack": "npm test"
+    "prepack": "npm test",
+    "build:site": "node scripts/build-site.mjs",
+    "test:gallery": "playwright test",
+    "verify:package": "node scripts/verify-package.mjs"
   },
-  "peerDependencies": {"react": ">=18"},
+  "peerDependencies": {
+    "react": ">=18"
+  },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@types/react": "^19.3.4",
+    "ajv": "8.21.0",
+    "esbuild": "0.28.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "saxes": "6.0.0",
+    "svg-pathdata": "7.2.0",
     "typescript": "^5.9.3"
   }
 }

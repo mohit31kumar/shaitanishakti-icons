@@ -5,15 +5,21 @@ on:
     paths:
       - site/**
       - avatars/**
-      - scripts/build-site.mjs
-      - scripts/build.mjs
+      - brands/**
+      - schemas/**
+      - scripts/**
+      - package.json
+      - package-lock.json
       - .github/workflows/pages.yml
   pull_request:
     paths:
       - site/**
       - avatars/**
-      - scripts/build-site.mjs
-      - scripts/build.mjs
+      - brands/**
+      - schemas/**
+      - scripts/**
+      - package.json
+      - package-lock.json
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -31,6 +37,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm ci --ignore-scripts
       - run: node --check site/app.js
       - run: node scripts/build-site.mjs
       - uses: actions/upload-pages-artifact@v3

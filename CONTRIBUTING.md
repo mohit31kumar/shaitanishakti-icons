@@ -79,3 +79,20 @@ and GitHub username used for credit.
 CI checks file structure, safe SVG markup, metadata, duplicate export names,
 React exports and TypeScript compatibility. Human review is still necessary
 for likeness, consent, rights and visual quality.
+
+## Brand contributions
+
+Propose the brand and obtain explicit owner authorization **before adding any
+actual artwork to a public pull request**. Submit an approved
+`brands/your-slug.svg` + `brands/your-slug.json` pair only after maintainer review
+of the rights, public distribution and recoloring conditions. Do not claim
+permission if it is pending; keep confidential evidence private. Standalone
+SVG geometry, component props and catalog entries are generated automatically.
+
+- [Brand artwork policy](docs/BRAND_ARTWORK_POLICY.md)
+- [Brand validation requirements](docs/BRAND_VALIDATION.md)
+- [Multicolor SVG creation guide](docs/MULTICOLOR_SVG.md)
+
+Existing avatar contribution, consent and licensing requirements are unchanged.
+Run `npm run validate`, `npm test`, `npm run verify:package` and
+`npm run test:gallery` before requesting review.

@@ -6,3 +6,7 @@ dist/
 .DS_Store
 site-dist/
 release-artifact/
+
+# Browser test output
+playwright-report/
+test-results/

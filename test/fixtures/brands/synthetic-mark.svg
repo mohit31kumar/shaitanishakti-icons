@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 80.5 24" role="img" aria-label="Synthetic mark">
+  <g transform="translate(2 1) scale(.8)" fill="#336699" data-fill-slot="primary">
+    <path d="M1 1 h20 v20 H1 Z"/>
+    <path d="M5 5 L15 5 L15 15 Z" fill="#001932" opacity="0.49"/>
+  </g>
+  <g transform="matrix(1 0 0 1 25 0) rotate(0)">
+    <path fill="none" stroke="#ff7722" data-stroke-slot="accent" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 1" d="M1 1 A5 5 0 0 1 10 10"/>
+    <path fill="#334455" data-fill-slot="first" d="M14 1 L20 1 L20 20 Z"/>
+    <path fill="#228844" data-fill-slot="second" d="M24 1 L30 1 L30 20 Z"/>
+    <path fill="#fff" fill-opacity=".24" d="M25 2 L26 2 L26 3 Z"/>
+  </g>
+</svg>
