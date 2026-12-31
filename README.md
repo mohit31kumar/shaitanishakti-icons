@@ -34,23 +34,15 @@ or `aria-labelledby` when meaningful. Ref forwarding is supported.
 
 The generator derives a typed React component from each approved
 `brands/<slug>.svg` and matching JSON file. Each brand has its own named
-color slots, groups, dimensions and license. For a fictional example, if
-an approved brand has slots `primary`, `accent`, `first` and `second`,
-and a group `text`:
+color slots, groups, dimensions and license. LogDrishti has five slots for the eye,
+terminal prompt, cursor and two wordmark colors. Use `textColor` to override
+both `logColor` and `drishtiColor`.
 
 ```tsx
-// Illustrative API only: SyntheticMark is a test fixture, not a published icon.
-import { SyntheticMark, type SyntheticMarkProps } from '@shaitanishakti/icons';
+import { LogDrishti } from '@shaitanishakti/icons';
 
-const options: SyntheticMarkProps = {
-  width: 240,
-  primaryColor: '#059669',
-  colors: { accent: '#ed2030' },
-  firstColor: '#111111',
-  secondColor: '#e61924',
-  textColor: '#ffffff', // overrides both wordmark slots
-};
-<SyntheticMark {...options} />
+<LogDrishti width={240} eyeColor="#82abf9" promptColor="#e5ecf6"
+  cursorColor="#38dbc4" textColor="#ffffff" />
 ```
 
 Defaults < `colors` < named slot props < named group props. Brand slot props
@@ -63,9 +55,7 @@ other side; `size` sets the longest side. Native CSS lengths such as
 and height define a viewport using `xMidYMid meet`, never stretch geometry.
 Brand `color` is a native SVG property, not a blanket palette override.
 
-Brand support is prepared; **no actual commercial brand artwork has been
-included in this release candidate**. A brand becomes publicly importable
-only after its source pair is approved, merged, and the package is released.
+Use the LogDrishti logo only to identify the project. See the [brand terms](brands/log-drishti.json). The component and standalone SVG become available on npm with the first release containing this contribution.
 
 ## Imports and assets
 

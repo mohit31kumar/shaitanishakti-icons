@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "slug": "log-drishti",
+  "category": "brand",
+  "name": "LogDrishti",
+  "colorSlots": {
+    "eye": {
+      "label": "Eye",
+      "default": "#3c69bf"
+    },
+    "prompt": {
+      "label": "Prompt",
+      "default": "#172033"
+    },
+    "cursor": {
+      "label": "Cursor",
+      "default": "#00a998"
+    },
+    "log": {
+      "label": "Log",
+      "default": "#172033"
+    },
+    "drishti": {
+      "label": "Drishti",
+      "default": "#3c69bf"
+    }
+  },
+  "colorGroups": {
+    "text": [
+      "log",
+      "drishti"
+    ]
+  },
+  "dimensions": {
+    "width": 240
+  },
+  "contributor": {
+    "name": "Mohit Kumar",
+    "github": "mohit31kumar"
+  },
+  "keywords": [
+    "logging",
+    "monitoring",
+    "terminal",
+    "observability",
+    "dashboard"
+  ],
+  "attribution": {
+    "credit": "Mohit Kumar",
+    "source": "Original AI-assisted vector design for the LogDrishti project with custom outlined lettering.",
+    "aiAssisted": true
+  },
+  "artworkLicense": {
+    "kind": "permission",
+    "identifier": "LogDrishti brand permission",
+    "terms": "Distribution through the Shaitanishakti Icons repository, gallery and package and recoloring through the library are permitted for identifying LogDrishti, including in commercial integrations."
+  },
+  "ownership": {
+    "brandOwner": "Mohit Kumar",
+    "authority": "LogDrishti project owner and library maintainer requested inclusion of this customizable logo.",
+    "distributionApproved": true,
+    "recoloringApproved": true,
+    "commercialUse": "restricted",
+    "usageRestrictions": "Use only to identify LogDrishti. Do not imply endorsement or use as a separate brand.",
+    "trademarkPolicy": "No transfer of trademark rights or endorsement is implied."
+  }
+}
