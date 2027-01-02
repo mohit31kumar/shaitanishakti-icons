@@ -137,7 +137,7 @@ jobs:
             fi
 
             echo "Waiting for npm registry propagation ($attempt/12)..."
-            sleep 10
+            sleep 100
           done
 
           echo "Package was published but is not visible after two minutes."
