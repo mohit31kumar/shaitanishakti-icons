@@ -1,6 +1,6 @@
 # Release checklist
 
-Only maintainers publish `@shaitanishakti/icons`. Version `0.3.0` was verified in the previous successful release workflow. Version `0.4.0` is the proposed next release; a candidate version bump is not itself a publication.
+Only maintainers publish `@shaitanishakti/icons`. Version `0.4.0` is published in the npm registry. Version `0.5.0` is the proposed next release with DeployDrishti artwork; a candidate version bump is not itself a publication.
 
 ## One-time configuration
 
