@@ -55,7 +55,17 @@ other side; `size` sets the longest side. Native CSS lengths such as
 and height define a viewport using `xMidYMid meet`, never stretch geometry.
 Brand `color` is a native SVG property, not a blanket palette override.
 
-Use the LogDrishti logo only to identify the project. See the [brand terms](brands/log-drishti.json). The component and standalone SVG become available on npm with the first release containing this contribution.
+DeployDrishti's Deployment Signal mark and outlined wordmark provide four independent color slots: `symbolColor`, `signalColor`, `deployColor` and `drishtiColor`. Override both text colors with `textColor`.
+
+```tsx
+import { DeployDrishti, DeployDrishtiMark } from '@shaitanishakti/icons';
+
+<DeployDrishti width={240} symbolColor="#e2a0ae" signalColor="#78d5a6"
+  deployColor="#f6eeee" drishtiColor="#e2a0ae" />
+<DeployDrishtiMark size={32} symbolColor="#8f3f4f" signalColor="#2f8760" />
+```
+
+Use each logo only to identify its own project. See the [LogDrishti brand terms](brands/log-drishti.json), [DeployDrishti brand terms](brands/deploy-drishti.json), and [DeployDrishti mark terms](brands/deploy-drishti-mark.json). The artwork becomes available on npm with the first published release containing it.
 
 ## Imports and assets
 

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "deploy-drishti",
+  "category": "brand",
+  "name": "DeployDrishti",
+  "colorSlots": {
+    "symbol": {
+      "label": "Symbol",
+      "default": "#8f3f4f"
+    },
+    "signal": {
+      "label": "Signal",
+      "default": "#2f8760"
+    },
+    "deploy": {
+      "label": "Deploy",
+      "default": "#292323"
+    },
+    "drishti": {
+      "label": "Drishti",
+      "default": "#8f3f4f"
+    }
+  },
+  "colorGroups": {
+    "text": [
+      "deploy",
+      "drishti"
+    ]
+  },
+  "dimensions": {
+    "width": 240
+  },
+  "contributor": {
+    "name": "Mohit Kumar",
+    "github": "mohit31kumar"
+  },
+  "keywords": [
+    "deployment",
+    "monitoring",
+    "infrastructure",
+    "logs",
+    "observability",
+    "dashboard"
+  ],
+  "attribution": {
+    "credit": "Mohit Kumar",
+    "source": "Original AI-assisted Deployment Signal vector design for DeployDrishti with outlined Geist Bold lettering (SIL Open Font License 1.1).",
+    "aiAssisted": true
+  },
+  "artworkLicense": {
+    "kind": "permission",
+    "identifier": "DeployDrishti brand permission",
+    "terms": "Distribution through the Shaitanishakti Icons repository, gallery and package and recoloring through the library are permitted for identifying DeployDrishti, including in commercial integrations."
+  },
+  "ownership": {
+    "brandOwner": "Mohit Kumar",
+    "authority": "DeployDrishti project owner and library maintainer approved this refined logo and its restricted distribution and recoloring.",
+    "distributionApproved": true,
+    "recoloringApproved": true,
+    "commercialUse": "restricted",
+    "usageRestrictions": "Use only to identify DeployDrishti. Do not imply endorsement or use as a separate brand.",
+    "trademarkPolicy": "No transfer of trademark rights or endorsement is implied. DeployDrishti is independent of Render."
+  }
+}
